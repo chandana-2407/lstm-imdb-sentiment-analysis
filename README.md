@@ -1,94 +1,96 @@
-# IMDB Movie Review Sentiment Analysis using LSTM
+# LSTM-Based Sentiment Analysis on IMDb Reviews
 
 ## Project Overview
 
-This project implements a deep learning model using Long Short-Term Memory (LSTM) networks to classify IMDB movie reviews as positive or negative.
+This project implements a deep learning-based sentiment analysis system using Long Short-Term Memory (LSTM) networks to classify IMDb movie reviews as positive or negative.
 
-The model uses TensorFlow and Keras to process text sequences, learn word representations, and predict the sentiment of movie reviews.
+The model is trained on 50,000 IMDb movie reviews using TensorFlow and Keras. It uses text preprocessing, word embeddings, LSTM layers, and Early Stopping to learn sentiment patterns and evaluate classification performance.
 
 ## Objectives
 
-- Perform sentiment classification on movie reviews.
-- Preprocess text data using tokenization and sequence padding.
-- Build an LSTM-based deep learning model.
-- Train and evaluate the model.
-- Analyze model performance using evaluation metrics and a confusion matrix.
+- Build an LSTM-based sentiment classification model.
+- Classify movie reviews into positive and negative sentiments.
+- Evaluate model performance using standard classification metrics.
+- Analyze training behavior and incorrectly classified reviews.
+- Visualize model performance through evaluation plots.
 
 ## Dataset
 
-**Dataset:** IMDB Movie Reviews Dataset
+- **Dataset:** IMDb Movie Reviews Dataset
+- **Total Reviews:** 50,000
+- **Training Reviews:** 25,000
+- **Testing Reviews:** 25,000
+- **Classes:** Positive and Negative
 
-- 50,000 movie reviews
-- 25,000 training reviews
-- 25,000 testing reviews
-- Binary sentiment labels: Positive and Negative
-
-The dataset is loaded directly using TensorFlow Keras:
-
-`tf.keras.datasets.imdb.load_data()`
-
-The dataset is not stored separately in this repository.
+The dataset is loaded directly using `tf.keras.datasets.imdb` and automatically downloads when the training script runs for the first time.
 
 ## Technologies Used
 
 - Python
-- TensorFlow
-- Keras
+- TensorFlow & Keras
 - NumPy
 - Matplotlib
 - Scikit-learn
+- LSTM (Deep Learning)
 - Google Colab
 - GitHub
 
 ## Model Architecture
 
-The project uses the following neural network layers:
+The LSTM model consists of:
 
-1. Input Layer
-2. Embedding Layer – 128 dimensions
-3. LSTM Layer – 64 units
-4. Dense Layer – 32 units with ReLU activation
-5. Dropout Layer – 0.3
-6. Output Layer – 1 neuron with Sigmoid activation
+| Layer | Configuration |
+|---|---|
+| Input | Sequence length: 250 |
+| Embedding | 128 dimensions |
+| LSTM | 64 units, dropout 0.2 |
+| Dense | 32 units, ReLU activation |
+| Dropout | 0.3 |
+| Output | 1 unit, Sigmoid activation |
 
-## Data Preprocessing
-
-- Loaded the IMDB dataset.
-- Limited vocabulary size to 10,000 words.
-- Applied sequence padding.
-- Set maximum sequence length to 250.
-- Used post-padding and post-truncation.
-
-## Model Training
+### Model Configuration
 
 - Optimizer: Adam
 - Loss Function: Binary Crossentropy
 - Batch Size: 64
 - Maximum Epochs: 5
-- Early Stopping based on validation loss
-- Random Seed: 42
+- Vocabulary Size: 10,000
+- Maximum Sequence Length: 250
+- Validation Split: 20%
 
-## Model Evaluation
+## Model Training and Optimization
 
-The model was evaluated using:
+- Applied sequence padding and truncation to standardize review lengths.
+- Used a validation split of 20% during training.
+- Implemented Early Stopping by monitoring validation loss.
+- Configured patience to 2 epochs and restored the best model weights to reduce overfitting.
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Classification Report
-- Confusion Matrix
+## Model Performance
 
-### Results
+The trained model achieved the following results:
 
-| Metric | Score |
+| Evaluation Metric | Score |
 |---|---:|
 | Accuracy | 85.10% |
 | Precision | 87.56% |
 | Recall | 81.84% |
-| F1-score | 84.60% |
+| F1-Score | 84.60% |
 
-These results are from the current training run and may vary slightly across environments.
+**Training Details:**
+- Epochs completed: 4
+- Best validation loss: 0.3299
+- Misclassified test reviews: 3,724
+
+*Note: Results correspond to the training run documented for this project. Results may vary slightly across different environments.*
+
+## Model Evaluation and Analysis
+
+The project includes the following evaluation components:
+
+1. **Confusion Matrix:** Evaluates correct and incorrect positive and negative predictions.
+2. **Training vs Validation Loss:** Visualizes learning performance and helps identify potential overfitting.
+3. **Classification Metrics:** Evaluates model performance using accuracy, precision, recall, and F1-score.
+4. **Misclassified Review Analysis:** Saves incorrectly predicted reviews with actual sentiment, predicted sentiment, and prediction probability for further inspection.
 
 ## Project Structure
 
@@ -98,7 +100,9 @@ lstm-imdb-sentiment-analysis/
 ├── artifacts/
 │   ├── lstm_sentiment.keras
 │   ├── metrics.json
-│   └── confusion_matrix.png
+│   ├── confusion_matrix.png
+│   ├── training_validation_loss.png
+│   └── misclassified_reviews.csv
 │
 ├── src/
 │   └── train.py
@@ -108,7 +112,7 @@ lstm-imdb-sentiment-analysis/
 └── README.md
 ```
 
-## Installation and Setup
+## Installation and Execution
 
 ### 1. Clone the Repository
 
@@ -116,7 +120,7 @@ lstm-imdb-sentiment-analysis/
 git clone https://github.com/chandana-2407/lstm-imdb-sentiment-analysis.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the Project Folder
 
 ```bash
 cd lstm-imdb-sentiment-analysis
@@ -128,37 +132,39 @@ cd lstm-imdb-sentiment-analysis
 pip install -r requirements.txt
 ```
 
-### 4. Run the Project
+### 4. Run the Training Script
 
 ```bash
 python src/train.py
 ```
 
-The dataset will be downloaded automatically by TensorFlow Keras during the first execution.
+The IMDb dataset will be downloaded automatically when required. The trained model and evaluation outputs will be generated inside the `artifacts/` directory.
 
 ## Generated Artifacts
 
 | File | Description |
 |---|---|
-| `lstm_sentiment.keras` | Trained LSTM model |
-| `metrics.json` | Model evaluation metrics |
+| `lstm_sentiment.keras` | Saved trained LSTM model |
+| `metrics.json` | Model evaluation metrics and training details |
 | `confusion_matrix.png` | Confusion matrix visualization |
+| `training_validation_loss.png` | Training and validation loss graph |
+| `misclassified_reviews.csv` | Incorrectly classified review analysis |
 
 ## Key Learnings
 
-- Text preprocessing and sequence padding.
-- Word embeddings and LSTM architecture.
-- Deep learning model training.
-- Binary sentiment classification.
-- Model evaluation using classification metrics.
-- Saving trained models using Keras.
+- Understanding text preprocessing and sequence padding.
+- Building and training LSTM-based deep learning models.
+- Applying word embeddings for text representation.
+- Evaluating binary classification models.
+- Using Early Stopping to control overfitting.
+- Analyzing model errors and communicating results through visualizations.
 
 ## Future Improvements
 
+- Experiment with Bidirectional LSTM architectures.
 - Build an interactive sentiment prediction application.
-- Test the model with custom movie reviews.
-- Experiment with Bidirectional LSTM.
-- Deploy the model as a web application.
+- Deploy the trained model using a web framework.
+- Explore additional NLP techniques to improve classification performance.
 
 ## Author
 
