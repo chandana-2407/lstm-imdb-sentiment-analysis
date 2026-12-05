@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.85104,
+  "precision": 0.875556316330024,
+  "recall": 0.8184,
+  "f1_score": 0.8460138934832947,
+  "vocab_size": 10000,
+  "max_sequence_length": 250,
+  "embedding_dimension": 128,
+  "lstm_units": 64,
+  "epochs_trained": 4,
+  "best_validation_loss": 0.32985594868659973,
+  "early_stopping_monitor": "val_loss",
+  "early_stopping_patience": 2
+}
